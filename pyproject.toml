@@ -1,0 +1,17 @@
+[project]
+name = "biohub-cell-tracking-during-development"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "tracking-cellmot",
+]
+
+[tool.uv.sources]
+tracking-cellmot = { git = "https://github.com/royerlab/kaggle-cell-tracking-competition" }
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+]
