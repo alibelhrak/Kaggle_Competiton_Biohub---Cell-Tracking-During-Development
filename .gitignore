@@ -1,0 +1,7 @@
+# Competition data
+/train/
+/test/
+/sample_submission.csv
+
+# macOS
+.DS_Store
