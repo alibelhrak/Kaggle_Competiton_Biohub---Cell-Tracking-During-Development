@@ -2,7 +2,7 @@
 
 Work for the Kaggle competition [Biohub - Cell Tracking During Development](https://www.kaggle.com/competitions/biohub-cell-tracking-during-development).
 
-The goal is to detect cells in 3D microscopy videos, link them from frame to frame, and identify when they divide.
+The goal is to detect fluorescently labelled cells in 3D videos of zebrafish embryos, link them from frame to frame, and identify when they divide.
 
 ## Data
 
@@ -12,16 +12,17 @@ The data is about 82 GB and is not stored in this repository. Download it from t
 kaggle competitions download -c biohub-cell-tracking-during-development
 ```
 
-Extract it into the repository root so that it looks like this:
+Extract it into a folder named `Data` in the repository root so that it looks like this:
 
 ```
 .
-├── train/
-│   ├── {name}.zarr         # video
-│   └── {name}.geff         # ground-truth tracks
-├── test/
-│   └── {name}.zarr         # video only
-└── sample_submission.csv
+└── Data/
+    ├── train/
+    │   ├── {name}.zarr         # video
+    │   └── {name}.geff         # ground-truth tracks
+    ├── test/
+    │   └── {name}.zarr         # video only
+    └── sample_submission.csv
 ```
 
 | Split | Videos | Ground truth | Size |
@@ -29,7 +30,18 @@ Extract it into the repository root so that it looks like this:
 | `train/` | 199 | Yes | 80 GB |
 | `test/` | 4 | No | 1.8 GB |
 
-The four test videos are identical copies of four training videos. Exclude those from training if you use `test/` to check a model locally.
+The four videos in `test/` are examples copied from `train/`, so they can't be used to measure performance. When a notebook is submitted, Kaggle reruns it on a hidden test set of about the same size as the training set.
+
+### Embryos and validation
+
+Names follow the pattern `{embryo_id}_{field_of_view}`. The training videos come from two embryos:
+
+| Embryo | Videos |
+|--------|--------|
+| `44b6` | 71 |
+| `6bba` | 128 |
+
+No embryo appears in both the training set and the hidden test set. Validation should therefore also be split by embryo (train on one, validate on the other), because a random split would put the same embryo on both sides.
 
 ### Videos (`.zarr`)
 
